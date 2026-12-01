@@ -1,0 +1,26 @@
+:root {
+    --reveal-distance: 24px; /* Change how far elements rise. */
+    --reveal-duration: 600ms; /* Change the length of the fade-up. */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html.js .reveal.reveal-pending {
+        opacity: 0;
+    }
+
+    html.js .reveal.reveal-animating {
+        animation: portfolio-fade-up var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) both;
+        will-change: transform, opacity;
+    }
+}
+
+@keyframes portfolio-fade-up {
+    from {
+        opacity: 0;
+        translate: 0 var(--reveal-distance);
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}

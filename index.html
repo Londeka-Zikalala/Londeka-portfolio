@@ -4,24 +4,24 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>My Portfolio</title>
-	<link rel="stylesheet" href="styles/style.css">
-	<link rel="stylesheet" href="styles/smallscreens.css">
-	<link rel="stylesheet" href="styles/mediumscreens.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
 		href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,700;1,100;1,200;1,300;1,400&display=swap"
 		rel="stylesheet">
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link
 		href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,200;0,400;0,500;0,600;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
 		rel="stylesheet">
-	<script src="https://cdn.jsdelivr.net/npm/axios@1.4.0/dist/axios.min.js" defer></script>
-	<!-- Swiper Carousel -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-	<script src="./JS/script.js" defer></script>
+	<link rel="stylesheet" href="styles/base.css">
+	<link rel="stylesheet" href="styles/navigation.css">
+	<link rel="stylesheet" href="styles/hero.css">
+	<link rel="stylesheet" href="styles/about.css">
+	<link rel="stylesheet" href="styles/projects.css">
+	<link rel="stylesheet" href="styles/contact.css">
+	<link rel="stylesheet" href="styles/footer.css">
+	<link rel="stylesheet" href="styles/reveal.css">
+	<script src="./JS/reveal.js" defer></script>
+	<script type="module" src="./JS/script.js"></script>
 </head>
 
 <body>
@@ -32,9 +32,14 @@
 		<div class="scroll-bar" data-section="projects"></div>
 		<div class="scroll-bar" data-section="contact"></div>
 	</div>
+	<div class="section-carousel-controls" aria-label="Section navigation">
+		<button class="section-prev" type="button" aria-label="Previous section"></button>
+		<button class="section-next" type="button" aria-label="Next section"></button>
+	</div>
 
 	<div class="container">
 		<div class="nav-bar">
+			<span class="code-logo nav-code-logo" aria-hidden="true">&lt;/&gt;</span>
 			<ul>
 				<div class="links">
 					<li>
@@ -85,7 +90,7 @@
 		<div class="header" id="home">
 			<div class="header-contents">
 				<div class="intro">
-					<div class="header-p">
+					<div class="header-p reveal">
 						<span>
 							<h1>Hi,</h1>
 						</span>
@@ -94,11 +99,11 @@
 						</span>
 						<h2><span>Full-Stack</span> Web Developer.</h2>
 						<div class="intro-buttons">
-							<button class="intro-contact-btn">Contact Me</button>
-							<button class="intro-project-btn">View My Work</button>
+							<button type="button" class="intro-contact-btn" data-scroll-to="contact">Contact Me</button>
+							<button type="button" class="intro-project-btn" data-scroll-to="projects">View My Work</button>
 						</div>
 					</div>
-					<div class="headerimg">
+					<div class="headerimg reveal">
 						<img class="headerImg" src="./images-and-files/Original Avatar.png"
 							alt="A headshot of Londeka Zikalala">
 					</div>
@@ -109,63 +114,69 @@
 		<main>
 			<section id="about">
 				<div class="about">
-					<h1 class="about-h1">A Little About Me</h1>
+					<h1 class="about-h1 reveal">A Little About Me</h1>
 					<div class="about-content">
 						<div class="aboutImg">
-							<img class="aboutImage" src="./images-and-files/b&w avatar.png"
+							<img class="aboutImage reveal" src="./images-and-files/b&w avatar.png"
 								alt="A photo of Londeka taken at her favorite place" loading="lazy">
 						</div>
-						<div class="about-carousel-container">
-							<div class="swiper about-swiper">
-								<div class="swiper-wrapper">
-									<div class="swiper-slide">
-										<div class="about-card">
-											<h3>Introduction</h3>
-											<p class="about-text">Hello there! I'm Londeka Zikalala, a full-stack web developer with a background in civil engineering.
-												 My passion lies the realms of technology and design.</p>
-										</div>
+						<div class="about-card-container reveal">
+							<div class="about-card about-profile-card">
+								<p class="about-kicker">Full-stack developer</p>
+								<p class="about-text">A full-stack web developer working across multi-tenant systems, AI model training, and agentic AI. I build web applications that connect reliable backend architecture with clear, accessible interfaces, turning complex workflows into practical digital products.</p>
+								<div class="tech-stack-bars" aria-label="Tech stack summary">
+									<div class="tech-stack-heading">
+										<span>Tech Stack</span>
+										<span>Working toolkit</span>
 									</div>
-									<div class="swiper-slide">
-										<div class="about-card tech-card">
-											<h3>Tech Stack</h3>
-											<div class="tech-stack-grid">
-												<div class="tech-badge">JavaScript</div>
-												<div class="tech-badge">NodeJS</div>
-												<div class="tech-badge">TypeScript</div>
-												<div class="tech-badge">SQL</div>
-												<div class="tech-badge">HTML5</div>
-												<div class="tech-badge">CSS</div>
-												<div class="tech-badge">ReactJS</div>
-												<div class="tech-badge">Python</div>
-												<div class="tech-badge">Express.js</div>
-												<div class="tech-badge">NestJS</div>
-												<div class="tech-badge">NextJS</div>
-												<div class="tech-badge">Vite</div>
-												<div class="tech-badge">Git</div>
-												<div class="tech-badge">GitHub</div>
-												<div class="tech-badge">PostgreSQL</div>
-												<div class="tech-badge">Figma</div>
-												<div class="tech-badge">Digital Ocean</div>
-												<div class="tech-badge">AWS</div>
-												<div class="tech-badge">Huawei Cloud</div>
-											</div>
+									<div class="tech-bar-row" data-stack="frontend">
+										<span>Frontend</span>
+										<div class="tech-stack-strip">
+											<span>HTML/CSS</span>
+											<span>React</span>
+											<span>Next.js</span>
+											<span>Vite</span>
 										</div>
+										<small>HTML/CSS, React, Next.js, Vite</small>
 									</div>
-									<div class="swiper-slide">
-										<div class="about-card">
-											<h3>Aspirations</h3>
-											<p class="about-text">
-												I'm continually seeking fresh challenges to enhance my skills and knowledge. 
-												My aspiration is to evolve into a proficient developer capable of crafting innovative web applications and software solutions that are digitally inclusive,
-												and offer an exceptional user experience.
-												Explore some of my projects on <a target="_blank" href="https://github.com/Londeka-Zikalala"><b>GitHub</b></a>, and download my <a target="_blank" href="./images-and-files/_LL Zikalala CV.pdf"><b>CV</b></a> here.
-											</p>
+									<div class="tech-bar-row" data-stack="backend">
+										<span>Backend</span>
+										<div class="tech-stack-strip">
+											<span>Node.js</span>
+											<span>Express</span>
+											<span>NestJS</span>
 										</div>
+										<small>Node.js, Express, NestJS</small>
+									</div>
+									<div class="tech-bar-row" data-stack="languages">
+										<span>Languages</span>
+										<div class="tech-stack-strip">
+											<span>JavaScript</span>
+											<span>TypeScript</span>
+											<span>Python</span>
+											<span>SQL</span>
+										</div>
+										<small>JavaScript, TypeScript, Python, SQL</small>
+									</div>
+									<div class="tech-bar-row" data-stack="data-cloud">
+										<span>Data &amp; Cloud</span>
+										<div class="tech-stack-strip">
+											<span>PostgreSQL</span>
+											<span>AWS</span>
+											<span>DigitalOcean</span>
+										</div>
+										<small>PostgreSQL, AWS, DigitalOcean</small>
+									</div>
+									<div class="tech-bar-row" data-stack="tools">
+										<span>Tools</span>
+										<div class="tech-stack-strip">
+											<span>Git</span>
+											<span>GitHub</span>
+											<span>Figma</span>
+										</div>
+										<small>Git, GitHub, Figma</small>
 									</div>
 								</div>
-								<div class="swiper-pagination"></div>
-								<div class="swiper-button-next"></div>
-								<div class="swiper-button-prev"></div>
 							</div>
 						</div>
 
@@ -188,86 +199,82 @@
 			<section id="projects">
 				<div class="projects">
 					<div class="projects-header">
-						<h1>My Recent Work</h1>
+						<h1 class="reveal">Featured Projects</h1>
 					</div>
-					<div class="projects-carousel-container">
-						<div class="container">
-							<div class="carousel">
-								<div class="item a">
-									<div class="project-card-3d">
-										<h4>Favorite Movies</h4>
-										<div class="project-img-container">
-											<img class="project-image" src="./images-and-files/Projects-illustration.jpg" alt="Favorite Movies Project" width="300">
-										</div>
-										<div class="project-description">
-											<p>A ReactJS app with Node and Express backend, fetches movies from TMDB and allows users to store their favorites.</p>
-											<div class="project-links">
-												<a href="https://github.com/Londeka-Zikalala/favorite-movies-webapp" target="_blank">GitHub</a>
-												<a href="https://github.com/Londeka-Zikalala/favorite-movies-react" target="_blank">Live Demo</a>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="item b">
-									<div class="project-card-3d">
-										<h4>ZuluZest</h4>
-										<div class="project-img-container">
-											<img class="project-image" src="./images-and-files/Projects-illustration.jpg" alt="ZuluZest Project" width="300">
-										</div>
-										<div class="project-description">
-											<p>A Hackathon collaboration utilizing Google AI's Teachable Machine, a Zulu learning app allowing users to learn Zulu while graded by AI.</p>
-											<div class="project-links">
-												<a href="https://github.com/Londeka-Zikalala/pixelGiggles-learning-isiZulu" target="_blank">GitHub</a>
-												<a href="https://learning-isizulu.onrender.com" target="_blank">Live Demo</a>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="item c">
-									<div class="project-card-3d">
-										<h4>CV Refine</h4>
-										<div class="project-img-container">
-											<img class="project-image" src="./images-and-files/Projects-illustration.jpg" alt="CV Refine Project" width="300">
-										</div>
-										<div class="project-description">
-											<p>A lightweight React application scaffolded with Vite, providing a user-friendly interface for submitting CV revamp requests. Express.js backend with NeonDB and Cloudinary.</p>
-											<div class="project-links">
-												<a href="https://cvrefine.netlify.app/" target="_blank">Live Demo</a>
-											</div>
-										</div>
-									</div>
-								</div>
-							</div>
-							<button class="prev"></button>
-							<button class="next"></button>
+					<div class="projects-repo-view" data-github-account="Londeka-Zikalala" aria-label="Project repositories">
+						<div class="repo-toolbar">
+							<span>Repositories</span>
+							<span class="repo-count" aria-live="polite">3 projects</span>
 						</div>
+						<div class="repo-file-list" data-stagger>
+							<details class="repo-project reveal" open>
+								<summary>
+									<span class="repo-file-icon" aria-hidden="true"></span>
+									<span class="repo-project-title">Favorite Movies</span>
+									<span class="repo-project-meta">React / Node / Express</span>
+								</summary>
+								<div class="repo-project-panel">
+									<img src="./images-and-files/favorite-movies.png" alt="Favorite Movies application architecture diagram">
+									<div>
+										<p>A ReactJS app with Node and Express backend, fetches movies from TMDB and allows users to store their favorites.</p>
+										<div class="project-links">
+											<a href="https://github.com/Londeka-Zikalala/favorite-movies-webapp" target="_blank">GitHub</a>
+											<a href="https://github.com/Londeka-Zikalala/favorite-movies-react" target="_blank">Live Demo</a>
+										</div>
+									</div>
+								</div>
+							</details>
+							<details class="repo-project reveal">
+								<summary>
+									<span class="repo-file-icon" aria-hidden="true"></span>
+									<span class="repo-project-title">ZuluZest</span>
+									<span class="repo-project-meta">AI / Teachable Machine</span>
+								</summary>
+								<div class="repo-project-panel">
+									<img src="./images-and-files/zulu-zest.png" alt="ZuluZest Google AI learning application diagram">
+									<div>
+										<p>A hackathon collaboration using Google AI's Teachable Machine, built as an isiZulu learning app where users practise and receive AI-guided feedback.</p>
+										<div class="project-links">
+											<a href="https://github.com/Londeka-Zikalala/pixelGiggles-learning-isiZulu" target="_blank">GitHub</a>
+											<a href="https://learning-isizulu.onrender.com" target="_blank">Live Demo</a>
+										</div>
+									</div>
+								</div>
+							</details>
+							<details class="repo-project reveal">
+								<summary>
+									<span class="repo-file-icon" aria-hidden="true"></span>
+									<span class="repo-project-title">CV Refine</span>
+									<span class="repo-project-meta">Vite / Express / NeonDB</span>
+								</summary>
+								<div class="repo-project-panel">
+									<img src="./images-and-files/cv-revamp.png" alt="CV Revamp application architecture diagram">
+									<div>
+										<p>A lightweight React application scaffolded with Vite, providing a user-friendly interface for CV revamp requests with an Express.js backend, NeonDB, and Cloudinary.</p>
+										<div class="project-links">
+											<a href="https://cvrefine.netlify.app/" target="_blank">Live Demo</a>
+										</div>
+									</div>
+								</div>
+							</details>
+						</div>
+						<template id="repo-project-template">
+							<details class="repo-project reveal" name="github-projects">
+								<summary>
+									<span class="repo-file-icon" aria-hidden="true"></span>
+									<span class="repo-project-title"></span>
+									<span class="repo-project-meta"></span>
+								</summary>
+								<div class="repo-project-panel repo-project-panel-text">
+									<p></p>
+									<div class="project-links">
+										<a class="repo-github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+										<a class="repo-demo-link" target="_blank" rel="noopener noreferrer">Live Demo</a>
+									</div>
+								</div>
+							</details>
+						</template>
 					</div>
-
-					<!-- <div class="full-stack">
-						<h2 class="projects-h2">Some Full-Stack Projects</h1>
-							<div class="projectimg" id="full-stack-projects">
-								<div class="project4">
-									<h4>....4</h4>
-									<div class="img4">
-										<img width="300">
-									</div>
-								</div>
-
-								<div class="project5">
-									<h4>....5</h4>
-									<div class="img5">
-										<img width="300">
-									</div>
-								</div>
-
-								<div class="project6">
-									<h4>....6</h4>
-									<div class="img6">
-										<img width="300">
-									</div>
-								</div>
-							</div>
-					</div> -->
 					<div class="link">
 						<ul>
 							<li><a href="#contact"><img
@@ -279,8 +286,8 @@
 			</section>
 			<section id="contact">
 				<div class="contact">
-					<h1>Tell me about a project you'd like me to help you with!</h1>
-					<div class="contact-content">
+					<h1 class="reveal">Tell me about a project you'd like me to help you with!</h1>
+					<div class="contact-content reveal">
 						<div class="contact-avatar">
 							<img src="./images-and-files/matrix avatar.png" alt="avatar cubic">
 						</div>
@@ -299,16 +306,16 @@
 									<textarea id="message" name="message"></textarea>
 								</div>
 								<div class="submit">
-									<button class="submit-button">Send Me A Message!</button>
+									<button class="submit-button" type="submit">Send Me A Message!</button>
 									<div class="form-loader" id="form-loader"></div>
 									<div class="form-message" id="form-message"></div>
 								</div>
 							</form>
 						</div>
-						<div class="resend-container" id="resend-container" style="display: none;">
+						<div class="resend-container" id="resend-container" hidden>
 							<div class="resend-content">
 								<div class="form-message success-message-persistent" id="success-message-persistent"></div>
-								<button class="resend-button" id="resend-button">Send Another Message</button>
+								<button type="button" class="resend-button" id="resend-button">Send Another Message</button>
 							</div>
 						</div>
 					</div>
@@ -317,19 +324,36 @@
 		</main>
 
 		<footer>
-		<div class="footer">
-			<div class="footer-content">
-				<p>&copy; <span id="current-year">2023</span> Londeka Zikalala. All rights reserved.</p>
-				<div class="linkedIn">
-					<a target="_blank"
-						href="https://www.linkedin.com/in/londeka-sendzekile-zikalala-/"><img class="linkedIn-img"
-							src="./images-and-files/kisspng-computer-icons-linkedin-rsum-curriculum-vitae-linkedin-5b4755c26536f7.3711096515314016664146-fotor-202311211894.png"></a>
+			<div class="footer">
+				<div class="footer-intro reveal">
+					<span class="code-logo footer-code-logo" aria-hidden="true">&lt;/&gt;</span>
+					<div class="footer-actions">
+						<a class="footer-action-primary" href="#contact">Get in touch</a>
+						<a class="footer-action-secondary" target="_blank" href="https://github.com/Londeka-Zikalala">GitHub</a>
+					</div>
+				</div>
+				<div class="footer-links reveal">
+					<details class="footer-column" open>
+						<summary>Site</summary>
+						<a href="#home">Home</a>
+						<a href="#about">About</a>
+						<a href="#projects">Projects</a>
+						<a href="#contact">Contact</a>
+					</details>
+					<details class="footer-column">
+						<summary>Social</summary>
+						<a target="_blank" href="https://www.linkedin.com/in/londeka-sendzekile-zikalala-/">LinkedIn</a>
+						<a target="_blank" href="https://github.com/Londeka-Zikalala">GitHub</a>
+					</details>
+					<details class="footer-column footer-column-last">
+						<summary>Documents</summary>
+						<a target="_blank" href="./images-and-files/_LL Zikalala CV.pdf">CV</a>
+					</details>
+				</div>
+				<div class="footer-bottom">
+					<span>&copy; <span id="current-year">2023</span> Londeka Zikalala</span>
 				</div>
 			</div>
-			<a href="#home" class="scroll-to-top">
-				<img src="./images-and-files/arrow_upward_FILL0_wght400_GRAD0_opsz24.png" alt="arrow up">
-			</a>
-		</div>
 		</footer>
 
 	</div>
