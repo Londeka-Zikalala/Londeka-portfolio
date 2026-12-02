@@ -1,0 +1,41 @@
+{
+  "account": "Londeka-Zikalala",
+  "projects": [
+    {
+      "fullName": "Londeka-Zikalala/favorite-movies-react",
+      "language": "HTML",
+      "description": null,
+      "homepage": null
+    },
+    {
+      "fullName": "Londeka-Zikalala/pixelGiggles-learning-isiZulu",
+      "language": "Handlebars",
+      "description": null,
+      "homepage": null
+    },
+    {
+      "fullName": "Londeka-Zikalala/Restaurant-Booking-System",
+      "language": "JavaScript",
+      "description": null,
+      "homepage": null
+    },
+    {
+      "fullName": "Londeka-Zikalala/schools_database",
+      "language": "PLpgSQL",
+      "description": null,
+      "homepage": null
+    },
+    {
+      "fullName": "Londeka-Zikalala/taxi-queue-app-react",
+      "language": "HTML",
+      "description": null,
+      "homepage": null
+    },
+    {
+      "fullName": "Mercyfulll/wellness-plate-app",
+      "language": "HTML",
+      "description": null,
+      "homepage": null
+    }
+  ]
+}

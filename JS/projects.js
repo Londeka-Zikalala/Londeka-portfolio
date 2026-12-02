@@ -5,7 +5,7 @@ const cacheDuration = 30 * 60 * 1000;
 function readCache(key) {
     try {
         const cache = JSON.parse(localStorage.getItem(key));
-        return Array.isArray(cache?.projects) && cache.projects.length ? cache : null;
+        return Array.isArray(cache?.projects) ? cache : null;
     } catch {
         return null;
     }
@@ -37,14 +37,15 @@ export async function initProjects() {
     const list = view.querySelector('.repo-file-list');
     const count = view.querySelector('.repo-count');
     const template = document.getElementById('repo-project-template');
-    const key = `portfolio-github-projects-v1:${account}`;
+    const key = `portfolio-github-pins-v1:${account}`;
     const cached = readCache(key);
+    const fallback = list.firstElementChild;
 
     function render(projects) {
         const openProject = list.querySelector('details[open]')?.dataset.repository;
         const cards = projects.map(project => {
             const card = template.content.firstElementChild.cloneNode(true);
-            card.dataset.repository = project.name;
+            card.dataset.repository = project.fullName;
             card.querySelector('.repo-project-title').textContent = project.name;
             card.querySelector('.repo-project-meta').textContent = project.language || '';
 
@@ -52,7 +53,7 @@ export async function initProjects() {
             if (project.description) introduction.textContent = project.description;
             else introduction.remove();
 
-            const repositoryUrl = `https://github.com/${encodeURIComponent(account)}/${encodeURIComponent(project.name)}`;
+            const repositoryUrl = project.url;
             card.querySelector('.repo-github-link').href = repositoryUrl;
 
             const demo = card.querySelector('.repo-demo-link');
@@ -65,7 +66,7 @@ export async function initProjects() {
 
         const expanded = cards.find(card => card.dataset.repository === openProject) || cards[0];
         if (expanded) expanded.open = true;
-        list.replaceChildren(...cards);
+        list.replaceChildren(...(cards.length ? cards : [fallback]));
         count.textContent = `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`;
     }
 
@@ -75,12 +76,10 @@ export async function initProjects() {
     }
 
     try {
-        const projects = await loadGithubProjects(account);
-        if (!projects.length) return;
-
+        const projects = await loadGithubProjects(account, !cached);
         saveCache(key, projects);
         if (JSON.stringify(projects) !== JSON.stringify(cached?.projects)) render(projects);
     } catch {
-        // Keep the latest cached projects or the static cards when GitHub is unavailable.
+        // Keep the latest cached pins or the profile link when GitHub is unavailable.
     }
 }

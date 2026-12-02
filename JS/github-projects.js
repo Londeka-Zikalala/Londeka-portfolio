@@ -1,7 +1,7 @@
 const githubApi = 'https://api.github.com';
-const projectLimit = 5;
-const pageSize = 100;
 const introLength = 280;
+const bundledPins = new URL('../data/pinned-repositories.json', import.meta.url);
+const repositoryName = /^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/;
 
 async function githubRequest(path, accept = 'application/vnd.github+json') {
     const response = await fetch(githubApi + path, {
@@ -12,16 +12,15 @@ async function githubRequest(path, accept = 'application/vnd.github+json') {
     return response;
 }
 
-async function listRepositories(account) {
-    const repositories = [];
-    for (let page = 1; ; page += 1) {
-        const response = await githubRequest(
-            `/users/${encodeURIComponent(account)}/repos?type=owner&per_page=${pageSize}&page=${page}`
-        );
-        const batch = await response.json();
-        repositories.push(...batch);
-        if (batch.length < pageSize) return repositories;
+async function readPins(url, account) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) throw new Error(`Pinned repository data returned ${response.status}`);
+    const { account: profile, projects } = await response.json();
+    if (profile !== account || !Array.isArray(projects) ||
+        projects.some(project => !repositoryName.test(project?.fullName))) {
+        throw new Error('Invalid pinned repository data');
     }
+    return projects;
 }
 
 function readmeIntroduction(html) {
@@ -44,8 +43,9 @@ function readmeIntroduction(html) {
     return '';
 }
 
-async function describeRepository(account, repository) {
-    const path = `/repos/${encodeURIComponent(account)}/${encodeURIComponent(repository.name)}/readme`;
+async function describeRepository(repository) {
+    const [owner, name] = repository.fullName.split('/');
+    const path = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/readme`;
     let introduction = '';
 
     try {
@@ -56,20 +56,22 @@ async function describeRepository(account, repository) {
     }
 
     return {
-        name: repository.name,
+        fullName: repository.fullName,
+        name,
+        url: `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`,
         language: repository.language,
         description: introduction || repository.description || '',
         homepage: repository.homepage
     };
 }
 
-export async function loadGithubProjects(account) {
-    const excluded = new Set([account.toLowerCase(), 'londeka-portfolio']);
-    const repositories = await listRepositories(account);
-    const topProjects = repositories
-        .filter(repo => !repo.fork && !repo.archived && !repo.disabled && !excluded.has(repo.name.toLowerCase()))
-        .sort((a, b) => b.stargazers_count - a.stargazers_count || b.pushed_at.localeCompare(a.pushed_at))
-        .slice(0, projectLimit);
+export async function loadGithubProjects(account, useBundledPins = true) {
+    // Read the branch directly so data-only sync commits do not need a Pages rebuild.
+    const livePins = `https://raw.githubusercontent.com/${encodeURIComponent(account)}/Londeka-portfolio/gh-pages/data/pinned-repositories.json`;
+    const repositories = await readPins(livePins, account).catch(error => {
+        if (!useBundledPins) throw error;
+        return readPins(bundledPins, account);
+    });
 
-    return Promise.all(topProjects.map(repository => describeRepository(account, repository)));
+    return Promise.all(repositories.map(describeRepository));
 }
