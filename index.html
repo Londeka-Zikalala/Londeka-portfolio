@@ -20,74 +20,42 @@
 	<link rel="stylesheet" href="styles/contact.css">
 	<link rel="stylesheet" href="styles/footer.css">
 	<link rel="stylesheet" href="styles/reveal.css">
+	<link rel="stylesheet" href="styles/avatar.css">
 	<script src="./JS/reveal.js" defer></script>
+	<script src="./JS/contact-form.js" defer></script>
 	<script type="module" src="./JS/portfolio.js"></script>
 </head>
 
 <body>
 
-	<div class="scroll-indicator">
-		<div class="scroll-bar" data-section="home"></div>
-		<div class="scroll-bar" data-section="about"></div>
-		<div class="scroll-bar" data-section="projects"></div>
-		<div class="scroll-bar" data-section="contact"></div>
-	</div>
-	<div class="section-carousel-controls" aria-label="Section navigation">
-		<button class="section-prev" type="button" aria-label="Previous section"></button>
-		<button class="section-next" type="button" aria-label="Next section"></button>
-	</div>
-
-	<div class="container">
-		<div class="nav-bar">
-			<span class="code-logo nav-code-logo" aria-hidden="true">&lt;/&gt;</span>
-			<ul>
-				<div class="links">
-					<li>
-						<div class="links-container">
-							<img src="./images-and-files/home_FILL0_wght400_GRAD0_opsz24.png" alt="home icon">
-							<a href="#home">Home</a>
-						</div>
-					</li>
-					<li>
-						<div class="links-container">
-							<img src="./images-and-files/person_FILL0_wght400_GRAD0_opsz24.png" alt="person icon">
-							<a href="#about">About</a>
-						</div>
-					</li>
-					<li>
-						<div class="links-container">
-							<img src="./images-and-files/rocket_launch_FILL0_wght400_GRAD0_opsz24.png"
-								alt="rocket icon">
-							<a href="#projects">Projects</a>
-						</div>
-					</li>
-					<li>
-						<div class="links-container">
-							<img src="./images-and-files/chat_bubble_FILL0_wght400_GRAD0_opsz24.png"
-								alt="message box icon">
-							<a href="#contact">Connect</a>
-						</div>
-					</li>
-					<li>
-					<div class="links-container">
-						<div class="social-media">
-							<div class="linkedIn"><a target="_blank"
-									href="https://www.linkedin.com/in/londeka-sendzekile-zikalala-/"><img class="linkedin-img"
-										src="./images-and-files/kisspng-computer-icons-linkedin-rsum-curriculum-vitae-linkedin-5b4755c26536f7.3711096515314016664146-fotor-202311211894.png"
-										width="25"></a></div>
-							<div class="gitHub"><a target="_blank" href="https://github.com/Londeka-Zikalala"><img
-										class="github-img"
-										src="./images-and-files/kisspng-computer-icons-logo-portable-network-graphics-clip-icons-for-free-iconza-circle-social-5b7fe46b0bac53.1999041115351082030478-fotor-2023112118730.jpg"
-										width="25" height="20"></a></div>
-						</div>
-					</div>
-				</li>
+	<div class="container" data-avatar-page>
+		<nav class="nav-bar" aria-label="Main navigation">
+			<span class="code-logo nav-code-logo" aria-hidden="true">
+				<span><span class="code-logo-bracket">&lt;</span>LZ<span class="code-logo-bracket">&gt;</span></span>
+			</span>
+			<div class="nav-items">
+				<ul class="links">
+					<li><a href="#home" aria-current="location">Home</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#contact">Connect</a></li>
+				</ul>
+				<div class="social-media">
+					<a href="https://www.linkedin.com/in/londeka-sendzekile-zikalala-/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+						<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+							<path fill="currentColor" d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9A1.55 1.55 0 0 0 3.55 22h16.9A1.55 1.55 0 0 0 22 20.45V3.55A1.55 1.55 0 0 0 20.45 2ZM8 19H5V9h3ZM6.5 7.7A1.7 1.7 0 1 1 6.5 4.3a1.7 1.7 0 0 1 0 3.4ZM19 19h-3v-5.2c0-2.7-3-2.5-3 0V19h-3V9h2.8v1.4c1-1.9 6.2-2.2 6.2 2.2Z"/>
+						</svg>
+					</a>
+					<a href="https://github.com/Londeka-Zikalala" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+						<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+							<path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.72-.49.06-.48.06-.48.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.58.82-2.13-.08-.2-.35-1.01.08-2.1 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.43 1.09.16 1.9.08 2.1.51.55.82 1.26.82 2.13 0 3.07-1.87 3.74-3.66 3.94.29.25.55.74.55 1.48v2.21c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/>
+						</svg>
+					</a>
 				</div>
-			</ul>
+			</div>
+		</nav>
 
-		</div>
-		
-		<div class="header" id="home">
+		<div class="header" id="home" data-section="home" data-section-label="Home">
 			<div class="header-contents">
 				<div class="intro">
 					<div class="header-p reveal">
@@ -103,16 +71,16 @@
 							<button type="button" class="intro-project-btn" data-scroll-to="projects">View My Work</button>
 						</div>
 					</div>
-					<div class="headerimg reveal">
-						<img class="headerImg" src="./images-and-files/Original Avatar.png"
-							alt="A headshot of Londeka Zikalala">
+					<div class="headerimg reveal" data-avatar-hero>
+						<img class="headerImg hero-portrait" src="./images-and-files/hero-avatar.svg"
+							width="512" height="555" alt="Illustrated portrait of Londeka Zikalala" data-avatar-fallback>
 					</div>
 				</div>
 				
 			</div>
 		</div>
 		<main>
-			<section id="about">
+			<section id="about" data-section="about" data-section-label="About">
 				<div class="about">
 					<h1 class="about-h1 reveal">A Little About Me</h1>
 					<div class="about-content">
@@ -196,7 +164,7 @@
 				</div>
 			</section>
 
-			<section id="projects">
+			<section id="projects" data-section="projects" data-section-label="Projects">
 				<div class="projects">
 					<div class="projects-header">
 						<h1 class="reveal">Featured Projects</h1>
@@ -204,30 +172,52 @@
 					<div class="projects-repo-view" data-github-account="Londeka-Zikalala" aria-label="Project repositories">
 						<div class="repo-toolbar">
 							<span>Repositories</span>
-							<span class="repo-count" aria-live="polite">Pinned</span>
+							<span class="repo-count" aria-live="polite">6 projects</span>
 						</div>
 						<div class="repo-file-list" data-stagger>
-							<div class="repo-project-panel repo-project-panel-text">
-								<div class="project-links">
-									<a href="https://github.com/Londeka-Zikalala">View pinned repositories on GitHub</a>
-								</div>
-							</div>
+						    <a class="repo-project reveal" href="https://github.com/Londeka-Zikalala/favorite-movies-react"
+						       data-repo="Londeka-Zikalala/favorite-movies-react" data-name="Favorite Movies" data-live="" data-stack="React,JavaScript,TMDB" data-reaction="impressed">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title">Favorite Movies</span>
+						        <span class="repo-project-meta">React</span>
+						    </a>
+						    <a class="repo-project reveal" href="https://github.com/Londeka-Zikalala/pixelGiggles-learning-isiZulu"
+						       data-repo="Londeka-Zikalala/pixelGiggles-learning-isiZulu" data-name="ZuluZest" data-live="" data-stack="Handlebars,JavaScript,Teachable Machine" data-reaction="excited">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title">ZuluZest</span>
+						        <span class="repo-project-meta">Handlebars</span>
+						    </a>
+						    <a class="repo-project reveal" href="https://github.com/Londeka-Zikalala/Restaurant-Booking-System"
+						       data-repo="Londeka-Zikalala/Restaurant-Booking-System" data-name="Restaurant Booking System" data-live="" data-stack="JavaScript" data-reaction="thinking">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title">Restaurant Booking System</span>
+						        <span class="repo-project-meta">JavaScript</span>
+						    </a>
+						    <a class="repo-project reveal" href="https://github.com/Londeka-Zikalala/schools_database"
+						       data-repo="Londeka-Zikalala/schools_database" data-name="Schools Database" data-live="" data-stack="PostgreSQL,PL/pgSQL" data-reaction="impressed">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title">Schools Database</span>
+						        <span class="repo-project-meta">PostgreSQL</span>
+						    </a>
+						    <a class="repo-project reveal" href="https://github.com/Londeka-Zikalala/taxi-queue-app-react"
+						       data-repo="Londeka-Zikalala/taxi-queue-app-react" data-name="Taxi Queue" data-live="" data-stack="React,HTML" data-reaction="excited">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title">Taxi Queue</span>
+						        <span class="repo-project-meta">React</span>
+						    </a>
+						    <a class="repo-project reveal" href="https://github.com/Mercyfulll/wellness-plate-app"
+						       data-repo="Mercyfulll/wellness-plate-app" data-name="Wellness Plate" data-live="" data-stack="HTML" data-reaction="thinking">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title">Wellness Plate</span>
+						        <span class="repo-project-meta">HTML</span>
+						    </a>
 						</div>
 						<template id="repo-project-template">
-							<details class="repo-project reveal" name="github-projects">
-								<summary>
-									<span class="repo-file-icon" aria-hidden="true"></span>
-									<span class="repo-project-title"></span>
-									<span class="repo-project-meta"></span>
-								</summary>
-								<div class="repo-project-panel repo-project-panel-text">
-									<p></p>
-									<div class="project-links">
-										<a class="repo-github-link" target="_blank" rel="noopener noreferrer">GitHub</a>
-										<a class="repo-demo-link" target="_blank" rel="noopener noreferrer">Live Demo</a>
-									</div>
-								</div>
-							</details>
+						    <a class="repo-project reveal">
+						        <span class="repo-file-icon" aria-hidden="true"></span>
+						        <span class="repo-project-title"></span>
+						        <span class="repo-project-meta"></span>
+						    </a>
 						</template>
 					</div>
 					<div class="link">
@@ -239,7 +229,7 @@
 					</div>
 				</div>
 			</section>
-			<section id="contact">
+			<section id="contact" data-section="contact" data-section-label="Contact">
 				<div class="contact">
 					<h1 class="reveal">Tell me about a project you'd like me to help you with!</h1>
 					<div class="contact-content reveal">
@@ -247,7 +237,7 @@
 							<img src="./images-and-files/matrix avatar.png" alt="avatar cubic">
 						</div>
 						<div class="contact-form" id="contact-form">
-							<form>
+							<form method="post">
 								<div class="name">
 									<label for="name">Name:</label>
 									<input type="text" id="name" name="name">
@@ -261,15 +251,15 @@
 									<textarea id="message" name="message"></textarea>
 								</div>
 								<div class="submit">
-									<button class="submit-button" type="submit">Send Me A Message!</button>
+									<button class="submit-button" type="submit" disabled>Send Me A Message!</button>
 									<div class="form-loader" id="form-loader"></div>
-									<div class="form-message" id="form-message"></div>
+									<div class="form-message" id="form-message" role="alert"></div>
 								</div>
 							</form>
 						</div>
 						<div class="resend-container" id="resend-container" hidden>
 							<div class="resend-content">
-								<div class="form-message success-message-persistent" id="success-message-persistent"></div>
+								<div class="form-message success-message-persistent" id="success-message-persistent" role="status" tabindex="-1"></div>
 								<button type="button" class="resend-button" id="resend-button">Send Another Message</button>
 							</div>
 						</div>
@@ -281,7 +271,9 @@
 		<footer>
 			<div class="footer">
 				<div class="footer-intro reveal">
-					<span class="code-logo footer-code-logo" aria-hidden="true">&lt;/&gt;</span>
+					<span class="code-logo footer-code-logo" aria-hidden="true">
+						<span><span class="code-logo-bracket">&lt;</span>LZ<span class="code-logo-bracket">&gt;</span></span>
+					</span>
 					<div class="footer-actions">
 						<a class="footer-action-primary" href="#contact">Get in touch</a>
 						<a class="footer-action-secondary" target="_blank" href="https://github.com/Londeka-Zikalala">GitHub</a>
@@ -302,7 +294,7 @@
 					</details>
 					<details class="footer-column footer-column-last">
 						<summary>Documents</summary>
-						<a target="_blank" href="./images-and-files/_LL Zikalala CV.pdf">CV</a>
+						<a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1diyI5UlbTEJGllAJR7NqNaIFti9qub7l/view?usp=sharing">CV</a>
 					</details>
 				</div>
 				<div class="footer-bottom">
@@ -312,6 +304,52 @@
 		</footer>
 
 	</div>
+	<aside class="avatar-widget" data-avatar-widget aria-label="Portfolio helper" hidden>
+	    <div class="avatar-dock">
+	        <button class="avatar-chevron" data-avatar-prev type="button" aria-label="Previous section" disabled><span aria-hidden="true"></span></button>
+	        <button class="avatar-trigger" data-avatar-open type="button" aria-label="Open portfolio helper" aria-expanded="false" aria-controls="avatar-menu">
+	            <span class="avatar-widget-art" data-avatar-art></span>
+	        </button>
+	        <button class="avatar-chevron" data-avatar-next type="button" aria-label="Next section"><span aria-hidden="true"></span></button>
+	        <span class="avatar-section-label" data-avatar-section>Home 1/4</span>
+	    </div>
+
+	    <div class="avatar-popover avatar-menu" id="avatar-menu" data-avatar-menu hidden>
+	        <p>Jump to section</p>
+	        <div class="avatar-menu-list">
+	            <button type="button" data-avatar-jump="home" aria-label="Jump to Home">Home</button>
+	            <button type="button" data-avatar-jump="about" aria-label="Jump to About">About</button>
+	            <button type="button" data-avatar-jump="projects" aria-label="Jump to Projects">Projects</button>
+	            <button type="button" data-avatar-jump="contact" aria-label="Jump to Connect">Connect</button>
+	        </div>
+	        <button type="button" data-avatar-jump="home" aria-label="Back to top">Back to top</button>
+	        <button type="button" data-avatar-read-hint aria-label="Show current section hint" hidden>Show section hint</button>
+	    </div>
+
+	    <div class="avatar-popover avatar-hint" data-avatar-hint hidden>
+	        <p data-avatar-hint-text>Click on a project to learn more</p>
+	        <button class="avatar-close" data-avatar-hint-close type="button" aria-label="Dismiss hint">&times;</button>
+	    </div>
+
+	    <div class="avatar-popover avatar-project-panel" data-project-panel role="dialog" aria-labelledby="avatar-project-title" tabindex="-1" hidden>
+	        <div class="avatar-panel-heading">
+	            <h2 id="avatar-project-title" data-project-title></h2>
+	            <button class="avatar-close" data-project-close type="button" aria-label="Close project information">&times;</button>
+	        </div>
+	        <p data-project-intro></p>
+	        <div class="avatar-loading" data-project-loading role="status" aria-label="Loading README" hidden>
+	            <span></span><span></span><span></span>
+	        </div>
+	        <ul class="avatar-project-stack" data-project-stack aria-label="Tech stack"></ul>
+	        <div class="avatar-project-actions">
+	            <a data-project-live target="_blank" rel="noopener noreferrer">View live</a>
+	            <button data-project-no-live type="button" aria-label="Live demo unavailable" disabled hidden>View live</button>
+	            <a data-project-code target="_blank" rel="noopener noreferrer">View code</a>
+	            <button data-project-next type="button" aria-label="Next project">Next project</button>
+	        </div>
+	    </div>
+	    <span class="avatar-live" data-avatar-section-live aria-live="polite" aria-atomic="true"></span>
+        <span class="avatar-live" data-avatar-live aria-live="polite" aria-atomic="true"></span>
+	</aside>
 </body>
 </html>
-

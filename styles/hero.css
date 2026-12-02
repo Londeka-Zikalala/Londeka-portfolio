@@ -201,10 +201,6 @@
         order: 2;
     }
 
-    .header-p::before {
-        display: none;
-    }
-
     .header-p > span {
         display: inline;
         margin: 0;
@@ -388,15 +384,6 @@
     max-width: 680px;
 }
 
-.header-p::before {
-    content: 'FULL-STACK WEB DEVELOPER';
-    display: block;
-    margin-bottom: 24px;
-    color: var(--pink);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-}
-
 .header-p h1,
 .header-p h2 {
     margin: 0;
@@ -467,6 +454,10 @@
     filter: drop-shadow(18px 22px 0 rgba(255, 153, 200, 0.32));
 }
 
+.headerImg.hero-portrait {
+    filter: none;
+}
+
 @media (max-width: 768px) {
     .header {
         padding: 58px 20px 70px;
@@ -480,11 +471,6 @@
 
     .header-p {
         order: 2;
-    }
-
-    .header-p::before {
-        margin-bottom: 14px;
-        font-size: 0.6rem;
     }
 
     .header-p h1,

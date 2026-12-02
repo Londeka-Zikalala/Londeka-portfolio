@@ -307,9 +307,11 @@
     border-bottom: 0;
 }
 
-.repo-project summary {
+.repo-project {
     display: grid;
-    grid-template-columns: 22px minmax(150px, 1fr) minmax(140px, auto) 18px;
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    width: 100%;
+    margin: 0;
     gap: 12px;
     align-items: center;
     min-height: 54px;
@@ -318,22 +320,12 @@
     list-style: none;
 }
 
-.repo-project summary::-webkit-details-marker {
-    display: none;
+.repo-project:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: -2px;
 }
 
-.repo-project summary::after {
-    content: '+';
-    justify-self: end;
-    color: var(--pink);
-    font: 700 1.1rem 'Roboto Mono', monospace;
-}
-
-.repo-project[open] summary::after {
-    content: '-';
-}
-
-.repo-project summary:hover {
+.repo-project:hover {
     background: rgba(255, 153, 200, 0.08);
 }
 
@@ -371,34 +363,6 @@
     text-align: right;
 }
 
-.repo-project-panel {
-    display: grid;
-    grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
-    gap: 18px;
-    padding: 18px;
-    border-top: 1px solid var(--line);
-    background: rgba(255, 253, 248, 0.62);
-}
-
-.repo-project-panel-text {
-    display: block;
-}
-
-.repo-project-panel img {
-    width: 100%;
-    height: 130px;
-    border-radius: 4px;
-    object-fit: cover;
-    border: 1px solid var(--line);
-}
-
-.repo-project-panel p {
-    margin: 0 0 14px;
-    color: var(--muted);
-    font-size: clamp(0.72rem, 1vw, 0.86rem);
-    line-height: 1.55;
-}
-
 .project-links {
     justify-content: flex-start;
     gap: 10px;
@@ -430,16 +394,11 @@
         font-size: 0.62rem;
     }
 
-    .repo-project summary {
-        grid-template-columns: 20px minmax(0, 1fr) 16px;
+    .repo-project {
+        grid-template-columns: 20px minmax(0, 1fr);
         gap: 9px;
         min-height: 50px;
         padding: 0 12px;
-    }
-
-    .repo-project summary::after {
-        grid-column: 3;
-        grid-row: 1 / span 2;
     }
 
     .repo-project-meta {
@@ -447,22 +406,6 @@
         color: rgba(118, 109, 130, 0.82);
         font-size: 0.58rem;
         text-align: left;
-    }
-
-    .repo-project-panel {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 12px;
-    }
-
-    .repo-project-panel img {
-        height: 92px;
-    }
-
-    .repo-project-panel p {
-        margin-bottom: 10px;
-        font-size: 0.68rem;
-        line-height: 1.45;
     }
 
     .projects-header {

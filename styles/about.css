@@ -330,12 +330,15 @@
 }
 
 #about {
+    display: grid;
+    height: auto;
+    max-height: none;
     padding-top: 88px;
 }
 
 .about {
     width: min(1120px, 100%);
-    height: 100%;
+    height: auto;
     min-height: 0;
     margin: 0 auto;
     padding: 28px 0;
@@ -352,16 +355,16 @@
 
 .about .about-h1 {
     flex: 0 0 auto;
-    margin-bottom: clamp(18px, 2.6svh, 28px);
+    margin-bottom: 28px;
 }
 
 .about-h1 {
-    margin: 0 0 24px;
+    margin: 0;
     color: var(--ink);
     font-family: 'Mali', cursive;
     font-size: clamp(2rem, 3.6vw, 3.2rem) !important;
     line-height: 1.05;
-    text-align: left;
+    text-align: center;
 }
 
 .about-h1::before {
@@ -374,7 +377,7 @@
 
 .about-content {
     width: 100%;
-    flex: 1 1 auto;
+    flex: 1 0 auto;
     min-height: 0;
     display: grid;
     grid-template-columns: minmax(180px, 0.62fr) minmax(0, 1.38fr);
@@ -520,22 +523,8 @@
     }
 
     .about {
-        height: 100%;
-        min-height: 0;
         padding: 0;
-    }
-
-    .about {
         justify-content: center;
-    }
-
-    .about-h1 {
-        margin-bottom: 22px;
-        text-align: center;
-    }
-
-    .about .about-h1 {
-        margin-bottom: 14px;
     }
 
     .about-content {
@@ -590,9 +579,7 @@
     }
 
     .about .about-h1 {
-        margin-bottom: 12px;
         font-size: clamp(1.75rem, 9vw, 2.35rem) !important;
-        text-align: left;
     }
 
     .about-content {
@@ -603,7 +590,7 @@
 
     .aboutImg {
         position: absolute;
-        top: -10px;
+        top: 0;
         right: 10px;
         z-index: 2;
         display: block;

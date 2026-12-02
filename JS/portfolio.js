@@ -1,9 +1,9 @@
-import { initContactForm } from './contact-form.js';
+import { initAvatar } from './avatar.js';
 import { initFooter } from './footer.js';
 import { initProjects } from './pinned-projects.js';
 import { initSectionNavigation } from './section-navigation.js';
 
-initSectionNavigation();
-initContactForm();
+const navigation = initSectionNavigation();
 initFooter();
 initProjects();
+initAvatar(navigation);

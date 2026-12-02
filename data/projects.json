@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Favorite Movies",
+    "intro": "A movie watchlist for browsing titles, saving favorites, and returning to the films you want to watch.",
+    "stack": [
+      "React",
+      "JavaScript",
+      "TMDB"
+    ],
+    "live": "https://londeka-zikalala.github.io/favorite-movies-react/",
+    "repo": "Londeka-Zikalala/favorite-movies-react"
+  },
+  {
+    "name": "ZuluZest",
+    "intro": "Welcome to ZuluZest, your go-to language learning app designed to empower individuals like Dr. Smit to learn isiZulu conveniently on the go.…",
+    "stack": [
+      "Handlebars",
+      "JavaScript",
+      "Teachable Machine"
+    ],
+    "live": "https://learning-isizulu.onrender.com",
+    "repo": "Londeka-Zikalala/pixelGiggles-learning-isiZulu"
+  },
+  {
+    "name": "Restaurant Booking System",
+    "intro": "Scenario: Restaurant Booking System Assessment Background: You are tasked with creating a restaurant booking system for a popular restaurant chain called \"Delicious Delights.\"…",
+    "stack": [
+      "JavaScript"
+    ],
+    "live": "",
+    "repo": "Londeka-Zikalala/Restaurant-Booking-System"
+  },
+  {
+    "name": "Schools Database",
+    "intro": "This project covers the school database workshop tutorial For the database setup, Neon PostgreSQL was used. The db name is schools the tables created :",
+    "stack": [
+      "PostgreSQL",
+      "PL/pgSQL"
+    ],
+    "live": "",
+    "repo": "Londeka-Zikalala/schools_database"
+  },
+  {
+    "name": "Taxi Queue",
+    "intro": "A React project built around a taxi queue, with a browser interface for the queue workflow.",
+    "stack": [
+      "React",
+      "HTML"
+    ],
+    "live": "",
+    "repo": "Londeka-Zikalala/taxi-queue-app-react"
+  },
+  {
+    "name": "Wellness Plate",
+    "intro": "A collaborative wellness project. The repository has the application source and project details.",
+    "stack": [
+      "HTML"
+    ],
+    "live": "",
+    "repo": "Mercyfulll/wellness-plate-app"
+  }
+]

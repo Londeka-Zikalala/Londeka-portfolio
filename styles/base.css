@@ -17,10 +17,15 @@
     flex: none;
     aspect-ratio: 1;
     place-items: center;
-    border: 1px solid rgba(255, 153, 200, 0.42);
-    background: rgba(255, 153, 200, 0.08);
-    color: var(--pink-soft);
-    font: 700 1.65rem / 1 'Roboto Mono', monospace;
+    border: 1px solid var(--pink);
+    border-radius: 22%;
+    background: #fce4ef;
+    color: var(--ink);
+    font: 500 1rem / 1 'Roboto Mono', monospace;
+}
+
+.code-logo-bracket {
+    color: var(--pink);
 }
 
 html,

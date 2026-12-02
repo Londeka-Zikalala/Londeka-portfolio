@@ -79,7 +79,6 @@ footer {
 
 .footer-code-logo {
     width: 76px;
-    border-radius: 12px;
 }
 
 .footer-column summary {
@@ -218,7 +217,7 @@ footer {
 @media (max-width: 640px) {
     .footer-code-logo {
         width: 60px;
-        font-size: 1.3rem;
+        font-size: 0.875rem;
     }
 
     .footer-actions a {

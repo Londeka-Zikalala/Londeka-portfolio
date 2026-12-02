@@ -1,7 +1,7 @@
-const contactEndpoint = 'https://portfolio-server-yhj6.onrender.com/contact';
-const successMessage = 'Thanks for contacting me, Will get back to you soon! (:';
+(function initContactForm() {
+    const contactEndpoint = 'https://portfolio-server-yhj6.onrender.com/contact';
+    const successMessage = 'Your message was sent successfully. Thanks for reaching out!';
 
-export function initContactForm() {
     const contactForm = document.getElementById('contact-form');
     const form = contactForm?.querySelector('form');
     if (!form) return;
@@ -35,6 +35,7 @@ export function initContactForm() {
     resendButton.addEventListener('click', () => {
         clearError();
         setSubmitted(false);
+        form.elements.name.focus({ preventScroll: true });
     });
 
     form.addEventListener('submit', async event => {
@@ -45,6 +46,7 @@ export function initContactForm() {
         const formData = Object.fromEntries(new FormData(form));
         loader.classList.add('active');
         submitButton.disabled = true;
+        form.setAttribute('aria-busy', 'true');
 
         try {
             const response = await fetch(contactEndpoint, {
@@ -54,17 +56,20 @@ export function initContactForm() {
             });
             const data = await response.json();
 
-            if (response.ok && data.status === 'success') {
+            if (response.ok && data?.status === 'success') {
                 form.reset();
                 setSubmitted(true);
+                persistentMessage.focus({ preventScroll: true });
             } else {
-                showError(data.message || 'Something went wrong. Please try again.');
+                showError(data?.message || 'Something went wrong. Please try again.');
             }
         } catch {
             showError('Oops! Something went wrong. Please try again later.');
         } finally {
             loader.classList.remove('active');
             submitButton.disabled = false;
+            form.removeAttribute('aria-busy');
         }
     });
-}
+    submitButton.disabled = false;
+})();

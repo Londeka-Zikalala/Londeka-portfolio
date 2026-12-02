@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Favorite Movies",
+    "intro": "A movie watchlist for browsing titles, saving favorites, and returning to the films you want to watch.",
+    "stack": [
+      "React",
+      "JavaScript",
+      "TMDB"
+    ],
+    "live": "https://londeka-zikalala.github.io/favorite-movies-react/",
+    "repo": "Londeka-Zikalala/favorite-movies-react"
+  },
+  {
+    "name": "ZuluZest",
+    "intro": "ZuluZest is a language learning app that helps people practise isiZulu with guided exercises and feedback.",
+    "stack": [
+      "Handlebars",
+      "JavaScript",
+      "Teachable Machine"
+    ],
+    "live": "https://learning-isizulu.onrender.com",
+    "repo": "Londeka-Zikalala/pixelGiggles-learning-isiZulu"
+  },
+  {
+    "name": "Restaurant Booking System",
+    "intro": "A restaurant booking project for managing reservations. The repository includes the implementation and setup details.",
+    "stack": [
+      "JavaScript"
+    ],
+    "live": "",
+    "repo": "Londeka-Zikalala/Restaurant-Booking-System"
+  },
+  {
+    "name": "Schools Database",
+    "intro": "A database project for organising school records and querying related information.",
+    "stack": [
+      "PostgreSQL",
+      "PL/pgSQL"
+    ],
+    "live": "",
+    "repo": "Londeka-Zikalala/schools_database"
+  },
+  {
+    "name": "Taxi Queue",
+    "intro": "A React project built around a taxi queue, with a browser interface for the queue workflow.",
+    "stack": [
+      "React",
+      "HTML"
+    ],
+    "live": "",
+    "repo": "Londeka-Zikalala/taxi-queue-app-react"
+  },
+  {
+    "name": "Wellness Plate",
+    "intro": "A collaborative wellness project. The repository has the application source and project details.",
+    "stack": [
+      "HTML"
+    ],
+    "live": "",
+    "repo": "Mercyfulll/wellness-plate-app"
+  }
+]

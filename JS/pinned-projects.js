@@ -1,6 +1,10 @@
 import { loadGithubProjects } from './github-pins.js';
+import { loadProjectData, projectLiveUrl } from './project-data.js';
+import { repoUrl } from './project-readme.mjs';
 
 const cacheDuration = 30 * 60 * 1000;
+// Pins react in profile order: happy, surprised, thinking, then repeat.
+const projectReactions = ['impressed', 'excited', 'thinking'];
 
 function readCache(key) {
     try {
@@ -14,19 +18,7 @@ function readCache(key) {
 function saveCache(key, projects) {
     try {
         localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), projects }));
-    } catch {
-        // The Projects section also works with browser storage disabled.
-    }
-}
-
-function homepageUrl(value) {
-    if (!value) return null;
-    try {
-        const url = new URL(value.trim());
-        return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
-    } catch {
-        return null;
-    }
+    } catch { /* The Projects section also works with browser storage disabled. */ }
 }
 
 export async function initProjects() {
@@ -37,40 +29,35 @@ export async function initProjects() {
     const list = view.querySelector('.repo-file-list');
     const count = view.querySelector('.repo-count');
     const template = document.getElementById('repo-project-template');
-    const key = `portfolio-github-pins-v1:${account}`;
+    const key = `portfolio-github-pins-v2:${account}`;
     const cached = readCache(key);
-    const fallback = list.firstElementChild;
+    const catalog = await loadProjectData();
 
     function render(projects) {
-        const openProject = list.querySelector('details[open]')?.dataset.repository;
-        const cards = projects.map(project => {
+        const cards = projects.map((project, index) => {
             const card = template.content.firstElementChild.cloneNode(true);
-            card.dataset.repository = project.fullName;
-            card.querySelector('.repo-project-title').textContent = project.name;
-            card.querySelector('.repo-project-meta').textContent = project.language || '';
-
-            const introduction = card.querySelector('p');
-            if (project.description) introduction.textContent = project.description;
-            else introduction.remove();
-
-            const repositoryUrl = project.url;
-            card.querySelector('.repo-github-link').href = repositoryUrl;
-
-            const demo = card.querySelector('.repo-demo-link');
-            const url = homepageUrl(project.homepage);
-            if (url && url.replace(/\/$/, '') !== repositoryUrl) demo.href = url;
-            else demo.remove();
-
+            const repo = project.fullName;
+            const url = repoUrl(repo);
+            const metadata = catalog.get(repo.toLowerCase());
+            const name = metadata?.name || repo.split('/')[1];
+            const stack = metadata?.stack || (project.language ? [project.language] : []);
+            Object.assign(card.dataset, {
+                repo, name, live: projectLiveUrl(project.homepage, url),
+                stack: stack.join(','),
+                intro: metadata?.intro || project.description || '',
+                reaction: projectReactions[index % projectReactions.length]
+            });
+            if (metadata?.private) card.dataset.private = 'true';
+            card.href = url;
+            card.querySelector('.repo-project-title').textContent = name;
+            card.querySelector('.repo-project-meta').textContent = stack[0] || '';
             return card;
         });
-
-        const expanded = cards.find(card => card.dataset.repository === openProject) || cards[0];
-        if (expanded) expanded.open = true;
-        list.replaceChildren(...(cards.length ? cards : [fallback]));
-        count.textContent = `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`;
+        list.replaceChildren(...cards);
+        count.textContent = `${cards.length} ${cards.length === 1 ? 'project' : 'projects'}`;
     }
 
-    if (cached) {
+    if (cached && document.activeElement?.closest('.repo-file-list') == null) {
         render(cached.projects);
         if (Date.now() - cached.savedAt < cacheDuration) return;
     }
@@ -78,8 +65,9 @@ export async function initProjects() {
     try {
         const projects = await loadGithubProjects(account, !cached);
         saveCache(key, projects);
-        if (JSON.stringify(projects) !== JSON.stringify(cached?.projects)) render(projects);
-    } catch {
-        // Keep the latest cached pins or the profile link when GitHub is unavailable.
-    }
+        // Avoid replacing a link while it is the dialog's focus return target.
+        if (!document.querySelector('[data-project-panel]:not([hidden])') &&
+            !list.contains(document.activeElement) &&
+            JSON.stringify(projects) !== JSON.stringify(cached?.projects)) render(projects);
+    } catch { /* Keep the cached pins or the links in the HTML. */ }
 }
