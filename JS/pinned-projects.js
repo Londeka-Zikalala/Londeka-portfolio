@@ -1,4 +1,4 @@
-import { loadGithubProjects } from './github-projects.js';
+import { loadGithubProjects } from './github-pins.js';
 
 const cacheDuration = 30 * 60 * 1000;
 
