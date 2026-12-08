@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#fce4ef" stroke="#a5195b" stroke-width="3"/>
+  <path d="m15 26-6 6 6 6m34-12 6 6-6 6" fill="none" stroke="#a5195b" stroke-width="3"/>
+  <text x="32" y="39" text-anchor="middle" font-family="monospace" font-size="20" fill="#29223b">LZ</text>
+</svg>
