@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <rect width="900" height="600" fill="#fce4ef"/>
+  <rect x="222" y="134" width="456" height="290" rx="18" fill="none" stroke="#a5195b" stroke-width="5"/>
+  <path d="M245 370l104-96 70 61 79-84 157 119" fill="none" stroke="#a5195b" stroke-width="5"/>
+  <text x="450" y="488" text-anchor="middle" fill="#29223b" font-family="monospace" font-size="24">TODO: Add project screenshot</text>
+</svg>

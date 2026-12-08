@@ -19,7 +19,7 @@ if (!Array.isArray(configuration) || configuration.some(project => !repoUrl(proj
 
 const projects = [];
 for (const project of configuration) {
-    const { repo, name, intro, stack, live, private: isPrivate = false } = project;
+    const { repo, name, intro, stack, live, order, problem, role, image, sourceNote, private: isPrivate = false } = project;
     const fetched = isPrivate ? '' : await fetchReadmeIntro(repo);
     if (!fetched && !isPrivate) console.log(`${repo} uses a local introduction.`);
     projects.push({
@@ -28,6 +28,11 @@ for (const project of configuration) {
         stack,
         live,
         repo,
+        order,
+        problem,
+        role,
+        image,
+        sourceNote,
         ...(isPrivate ? { private: true } : {})
     });
 }

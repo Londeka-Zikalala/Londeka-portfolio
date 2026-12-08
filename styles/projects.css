@@ -1,421 +1,132 @@
-.link a:hover {
-    color: #FF99C8;
-    zoom: 120%;
-    transition: 0.1s;
-    font-weight: bolder;
+﻿#projects {
+    height: auto;
+    max-height: none;
+    align-content: stretch;
 }
 
 .projects {
-    height: 100%;
-    width: 100%;
-    align-items: center;
-    padding: 2px 2% 2px 2%;
-    margin: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    box-sizing: border-box;
-    overflow: visible;
-    position: relative;
-    background: #11152d;
-    background-image: linear-gradient(rgba(255, 153, 200, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(118, 228, 255, 0.08) 1px, transparent 1px),
-        radial-gradient(circle at 18% 20%, rgba(255, 153, 200, 0.2), transparent 28%),
-        radial-gradient(circle at 85% 78%, rgba(118, 228, 255, 0.16), transparent 30%);
-    background-size: 42px 42px, 42px 42px, auto, auto;
-    position: relative;
-}
-
-.projects::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(120deg, transparent 0 48%, rgba(255, 255, 255, 0.04) 50%, transparent 52%);
-    background-size: 180px 180px;
-    pointer-events: none;
-}
-
-.projects > * {
-    position: relative;
-    z-index: 1;
-}
-
-.projects-header {
-    text-align: center;
-    margin: 0;
-    padding: 40px 0 0 0;
-    font-size: 1.1em;
-    width: 100%;
-}
-
-.projects-header h1 {
-    font-size: 1.1em !important;
-    margin: 0;
-    color: #fff9fd;
-    letter-spacing: 0.04em;
-    text-shadow: 0 0 18px rgba(255, 153, 200, 0.65);
-}
-
-.projects h1 {
-    font-size: 2em !important;
-}
-
-@media (max-width: 768px) {
-    .projects {
-        padding: 42px 3% 52px;
-        justify-content: flex-start;
-    }
-
-    .projects-header {
-        padding-top: 0;
-        flex: 0 0 auto;
-    }
-}
-
-.project-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-    margin-top: 4px;
-}
-
-.project-links a {
-    padding: 4px 10px;
-    background-color: #e1e1d4;
-    color: #333;
-    border-radius: 5px;
-    text-decoration: none;
-    font-size: 0.7em;
-    transition: background-color 0.3s ease;
-    white-space: nowrap;
-}
-
-.project-links a:hover {
-    background-color: #FF99C8;
-    color: #fff;
-}
-
-.link {
-    width: auto;
-    margin: 0;
-    padding: 0;
-    text-align: right;
-    position: absolute;
-    bottom: 70px;
-    right: 2%;
-}
-
-.link ul {
-    position: static;
-    display: inline-flex;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    width: auto;
-    justify-content: flex-end;
-}
-
-.link li {
-    margin: 0 5px;
-    padding: 3px;
-}
-
-@media only screen and (max-width: 480px) {
-    .link ul {
-        gap: 6px;
-        flex-wrap: wrap;
-        justify-content: center;
-        margin: 0;
-        padding: 0;
-    }
-
-    .link li {
-        margin: 0 2px;
-    }
-
-    .link a {
-        font-size: 0.75em;
-        padding: 4px 6px;
-    }
-
-    .projects {
-        padding: 15px 3% 5px 3%;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .projects-header {
-        margin: 0 0 15px 0;
-        padding: 8px 0 0 0;
-        text-align: center;
-        width: 100%;
-    }
-
-    .projects-header h1 {
-        font-size: 1.1em!important;
-        margin: 0;
-        text-align: center;
-    }
-
-    .project-links a {
-        padding: 4px 10px;
-        font-size: 0.7em;
-    }
-}
-
-@media only screen and (min-width: 481px) and (max-width: 768px) {
-    .link ul {
-        gap: 8px;
-        margin: 0;
-        padding: 0;
-    }
-
-    .projects {
-        padding: 20px 3% 5px 3%;
-        margin: 0;
-    }
-
-    .projects-header {
-        margin: 0 0 1px 0;
-        padding: 10px 0 0 0;
-        width: 100%;
-    }
-
-    .projects-header h1 {
-        font-size: 1.1em!important;
-        margin: 0;
-    }
-}
-
-@media only screen and (min-width: 769px) and (max-width: 1024px) {
-    .projects {
-        padding: 25px 3% 8px 3%;
-        margin: 0;
-    }
-}
-
-.project-links a {
-    margin: 0;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    padding: 12px 18px;
-    background: transparent;
-    color: var(--ink);
-    font: 600 0.72rem 'Roboto Mono', monospace;
-    letter-spacing: 0.02em;
-    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
-}
-
-.project-links a:hover {
-    background: var(--pink);
-    color: white;
-    transform: translateY(-2px);
-}
-
-.projects {
+    gap: 16px;
     width: min(1120px, 100%);
-    height: 100%;
-    min-height: 0;
-    margin: 0 auto;
-    padding: 28px 0;
-    background: transparent;
-    animation: none;
-    box-sizing: border-box;
-}
-
-.projects-header h1 {
-    margin: 0 0 24px;
-    color: var(--ink);
-    font-family: 'Mali', cursive;
-    font-size: clamp(2rem, 3.6vw, 3.2rem) !important;
-    line-height: 1.05;
-}
-
-.projects-header h1::before {
-    content: '// ';
-    color: var(--pink);
-    font-family: 'Roboto Mono', monospace;
-    font-size: 0.72em;
-    font-weight: 500;
-}
-
-.projects {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    position: relative;
-    justify-content: flex-start;
+    margin-inline: auto;
 }
 
 .projects-header {
-    padding: 0;
-    width: 100%;
-    min-height: auto;
-    margin: 0 0 14px;
-    flex: 0 0 auto;
-    position: relative;
-    z-index: 3;
     text-align: center;
-    isolation: isolate;
 }
 
 .projects-repo-view {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.projects [hidden] {
+    display: none;
+}
+
+.project-card {
     display: flex;
     flex-direction: column;
-    width: 100%;
-    max-width: 920px;
-    margin-inline: auto;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.76);
-    box-shadow: var(--shadow);
+    min-width: 0;
     overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow);
 }
 
-.repo-toolbar {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 13px 18px;
-    border-bottom: 1px solid var(--line);
-    background: rgba(255, 253, 248, 0.92);
-    color: var(--muted);
-    font: 600 0.72rem 'Roboto Mono', monospace;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-
-.repo-file-list {
-    display: grid;
-    align-content: start;
-    overflow-y: auto;
-}
-
-.repo-project {
-    border-bottom: 1px solid var(--line);
-}
-
-.repo-project:last-child {
-    border-bottom: 0;
-}
-
-.repo-project {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr) auto;
+.project-image {
+    display: block;
     width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: #fce4ef;
+}
+
+.project-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(16px, 3vw, 24px);
+    overflow-wrap: anywhere;
+}
+
+.project-copy :is(h3, p) {
     margin: 0;
-    gap: 12px;
+}
+
+.project-title {
+    display: inline-flex;
     align-items: center;
-    min-height: 54px;
-    padding: 0 18px;
-    cursor: pointer;
+    min-height: 44px;
+    margin: 0;
+    color: var(--ink);
+    font: 700 clamp(1.15rem, 2vw, 1.5rem)/1.2 'Mali', cursive;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.project-role,
+.project-problem,
+.project-source {
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+.project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
-.repo-project:focus-visible {
-    outline: 2px solid var(--pink);
-    outline-offset: -2px;
-}
-
-.repo-project:hover {
-    background: rgba(255, 153, 200, 0.08);
-}
-
-.repo-file-icon {
-    width: 16px;
-    height: 13px;
-    border: 1px solid var(--pink);
-    border-radius: 2px;
-    position: relative;
-}
-
-.repo-file-icon::before {
-    content: '';
-    position: absolute;
-    top: -5px;
-    left: -1px;
-    width: 8px;
-    height: 5px;
-    border: 1px solid var(--pink);
-    border-bottom: 0;
-    border-radius: 2px 2px 0 0;
-    background: rgba(255, 253, 248, 0.92);
-}
-
-.repo-project-title {
-    min-width: 0;
-    overflow-wrap: anywhere;
+.project-stack li {
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: #fce4ef;
     color: var(--ink);
-    font: 700 0.92rem 'Roboto Mono', monospace;
+    font-size: .75rem;
 }
 
-.repo-project-meta {
-    color: var(--muted);
-    font: 0.7rem 'Roboto Mono', monospace;
-    text-align: right;
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
 }
 
-.project-links {
-    justify-content: flex-start;
-    gap: 10px;
+[data-more-projects] {
+    justify-self: center;
 }
 
-.project-links a {
-    padding: 9px 14px;
-    font-size: 0.68rem;
+.projects-contact-link {
+    align-self: flex-start;
+    margin: auto 0 0;
 }
 
-@media (max-width: 768px) {
-    .projects {
-        height: 100%;
-        min-height: 0;
-        padding: 0;
-    }
-
-    .projects-header h1 {
-        margin-bottom: 22px;
-        text-align: center;
-    }
-
-    .projects-repo-view {
-        max-width: none;
-    }
-
-    .repo-toolbar {
-        padding: 11px 12px;
-        font-size: 0.62rem;
-    }
-
-    .repo-project {
-        grid-template-columns: 20px minmax(0, 1fr);
-        gap: 9px;
-        min-height: 50px;
-        padding: 0 12px;
-    }
-
-    .repo-project-meta {
-        grid-column: 2;
-        color: rgba(118, 109, 130, 0.82);
-        font-size: 0.58rem;
-        text-align: left;
-    }
-
-    .projects-header {
-        min-height: 0;
-        margin-bottom: 16px;
+@media (min-width: 600px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .project-links a {
-        transition: none;
+@media (min-width: 1024px) {
+    .project-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }

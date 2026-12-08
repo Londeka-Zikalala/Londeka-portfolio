@@ -106,7 +106,7 @@ export function createAvatarHelper(widget, navigation, onExplain) {
     }
 
     function projectCards() {
-        return Array.from(document.querySelectorAll(cardSelector));
+        return Array.from(document.querySelectorAll(cardSelector)).filter(card => !card.closest('[hidden]'));
     }
 
     async function openProject(card) {

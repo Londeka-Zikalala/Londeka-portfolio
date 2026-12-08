@@ -8,7 +8,16 @@
       "TMDB"
     ],
     "live": "https://londeka-zikalala.github.io/favorite-movies-react/",
-    "repo": "Londeka-Zikalala/favorite-movies-react"
+    "repo": "Londeka-Zikalala/favorite-movies-react",
+    "order": 3,
+    "problem": "Help movie fans keep track of titles they want to watch.",
+    "role": "[TODO: Describe your role.]",
+    "image": {
+      "file": "favorite-movies.png",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Favorite Movies application architecture diagram"
+    }
   },
   {
     "name": "ZuluZest",
@@ -19,7 +28,17 @@
       "Teachable Machine"
     ],
     "live": "https://learning-isizulu.onrender.com",
-    "repo": "Londeka-Zikalala/pixelGiggles-learning-isiZulu"
+    "repo": "Londeka-Zikalala/pixelGiggles-learning-isiZulu",
+    "order": 1,
+    "problem": "Help learners practise isiZulu with feedback from an AI model.",
+    "role": "[TODO: Describe your role.]",
+    "image": {
+      "file": "zulu-zest.png",
+      "width": 1536,
+      "height": 1024,
+      "alt": "ZuluZest AI learning application diagram"
+    },
+    "sourceNote": "GitHub repository name: pixelGiggles-learning-isiZulu"
   },
   {
     "name": "Restaurant Booking System",
@@ -28,7 +47,10 @@
       "JavaScript"
     ],
     "live": "",
-    "repo": "Londeka-Zikalala/Restaurant-Booking-System"
+    "repo": "Londeka-Zikalala/Restaurant-Booking-System",
+    "order": 2,
+    "problem": "Help restaurant staff manage bookings for a restaurant chain.",
+    "role": "[TODO: Describe your role.]"
   },
   {
     "name": "Schools Database",
@@ -38,7 +60,10 @@
       "PL/pgSQL"
     ],
     "live": "",
-    "repo": "Londeka-Zikalala/schools_database"
+    "repo": "Londeka-Zikalala/schools_database",
+    "order": 5,
+    "problem": "Practise modeling school records in a PostgreSQL database.",
+    "role": "[TODO: Describe your role.]"
   },
   {
     "name": "Taxi Queue",
@@ -48,7 +73,10 @@
       "HTML"
     ],
     "live": "",
-    "repo": "Londeka-Zikalala/taxi-queue-app-react"
+    "repo": "Londeka-Zikalala/taxi-queue-app-react",
+    "order": 4,
+    "problem": "Give users a browser interface for managing a taxi queue.",
+    "role": "[TODO: Describe your role.]"
   },
   {
     "name": "Wellness Plate",
@@ -57,6 +85,9 @@
       "HTML"
     ],
     "live": "",
-    "repo": "Mercyfulll/wellness-plate-app"
+    "repo": "Mercyfulll/wellness-plate-app",
+    "order": 6,
+    "problem": "[TODO: Describe the problem Wellness Plate solves.]",
+    "role": "Collaborator. [TODO: Describe your specific contribution.]"
   }
 ]
