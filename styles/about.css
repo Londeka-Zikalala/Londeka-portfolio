@@ -325,7 +325,7 @@
     margin: 0;
     color: var(--ink);
     font-family: 'Mali', cursive;
-    font-size: clamp(2rem, 3.6vw, 3.2rem) !important;
+    font-size: var(--section-heading-size) !important;
     line-height: 1.05;
     text-align: center;
 }
@@ -356,8 +356,8 @@
 
 .aboutImage {
     width: min(100%, 320px, 42svh);
-    border-radius: 50%;
-    box-shadow: 16px 16px 0 var(--pink-soft);
+    height: auto;
+    border-radius: 0;
 }
 
 .about-card-container {
@@ -482,7 +482,7 @@
 
 @media (max-width: 768px) {
     #about {
-        padding-top: 72px;
+        padding-top: var(--section-top);
     }
 
     .about {
@@ -496,7 +496,11 @@
     }
 
     .aboutImg {
-        display: none;
+        display: grid;
+    }
+
+    .aboutImage {
+        width: min(20vw, 145px);
     }
 
     .about-card-container {
@@ -562,12 +566,9 @@
     }
 
     .aboutImage {
-        width: 64px;
-        height: 64px;
-        border: 2px solid var(--paper);
-        border-radius: 50%;
-        object-fit: cover;
-        box-shadow: 6px 6px 0 var(--pink-soft);
+        width: 82px;
+        height: auto;
+        object-fit: contain;
     }
 
     .about-card-container {

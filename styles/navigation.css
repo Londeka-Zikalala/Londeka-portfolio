@@ -1,7 +1,8 @@
 .nav-bar {
-    position: fixed;
-    top: 8px;
-    inset-inline: clamp(10px, 1.6vw, 24px);
+    position: sticky;
+    top: max(8px, env(safe-area-inset-top));
+    margin-inline: max(clamp(10px, 1.6vw, 24px), env(safe-area-inset-left)) max(clamp(10px, 1.6vw, 24px), env(safe-area-inset-right));
+    margin-bottom: -60px;
     z-index: 1000;
     display: flex;
     align-items: center;
@@ -103,8 +104,9 @@
 
 @media (max-width: 768px) {
     .nav-bar {
-        top: 6px;
+        top: max(6px, env(safe-area-inset-top));
         height: 52px;
+        margin-bottom: -52px;
         padding-inline: 8px;
         gap: 6px;
     }

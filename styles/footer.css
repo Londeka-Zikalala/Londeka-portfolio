@@ -125,6 +125,10 @@ footer {
     color: #202020;
 }
 
+.footer-actions .footer-action-secondary {
+    color: var(--ink);
+}
+
 .footer-actions a:hover {
     transform: translateY(-2px);
 }

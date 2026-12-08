@@ -1,4 +1,4 @@
-﻿#contact {
+#contact {
     height: auto;
     max-height: none;
 }
@@ -19,9 +19,26 @@
     align-items: start;
 }
 
-.contact-avatar img {
-    width: min(100%, 300px);
-    height: auto;
+.contact-details {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-details p {
+    margin: 0 0 var(--space-1);
+}
+
+.contact-details a {
+    margin: 0;
+    color: var(--pink);
+}
+
+.contact-details a[href] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    text-decoration: underline;
 }
 
 .contact-form {
@@ -34,7 +51,7 @@
 
 .contact-form form {
     display: grid;
-    gap: 16px;
+    gap: var(--space-2);
 }
 
 .form-field label {
