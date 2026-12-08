@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +27,7 @@
 </head>
 
 <body>
+	<a class="skip-link button button-primary" href="#main-content">Skip to content</a>
 
 	<div class="container" data-avatar-page>
 		<nav class="nav-bar" aria-label="Main navigation">
@@ -55,8 +56,8 @@
 			</div>
 		</nav>
 
-		<div class="header" id="home" data-section="home" data-section-label="Home">
-			<div class="header-contents">
+		<header class="header" id="home" data-section="home" data-section-label="Home">
+			<div class="header-contents" data-section-content>
 				<div class="intro">
 					<div class="header-p">
 						<h1>Hi, I?m Londeka Zikalala.</h1>
@@ -79,11 +80,11 @@
 				</div>
 				
 			</div>
-		</div>
-		<main>
-			<section id="about" data-section="about" data-section-label="About">
-				<div class="about">
-					<h1 class="about-h1 reveal">A Little About Me</h1>
+		</header>
+		<main id="main-content" tabindex="-1">
+			<section id="about" data-section="about" data-section-label="About" aria-labelledby="about-title">
+				<div class="about" data-section-content>
+					<h2 class="about-h1 section-title" id="about-title">A Little About Me</h2>
 					<div class="about-content">
 						<div class="aboutImg">
 							<img class="aboutImage reveal" src="./images-and-files/b&w avatar.png"
@@ -150,14 +151,12 @@
 						</div>
 
 					<div class="about-link">
-						<ul>
-							<li><a href="#projects"><img
-										src="./images-and-files/rocket_launch_FILL0_wght400_GRAD0_opsz24.png"
-										alt="rocket icon"></a></li>
-							<li><a href="#contact"><img
-										src="./images-and-files/chat_bubble_FILL0_wght400_GRAD0_opsz24.png"
-										alt="chat bubble icon"></a></li>
-						</ul>
+						<a class="button button-tertiary" href="#projects">
+							<img src="./images-and-files/rocket_launch_FILL0_wght400_GRAD0_opsz24.png" width="24" height="24" alt=""> Projects
+						</a>
+						<a class="button button-tertiary" href="#contact">
+							<img src="./images-and-files/chat_bubble_FILL0_wght400_GRAD0_opsz24.png" width="24" height="24" alt=""> Contact
+						</a>
 					</div>
 
 					</div>
@@ -165,10 +164,10 @@
 				</div>
 			</section>
 
-			<section id="projects" data-section="projects" data-section-label="Projects">
-				<div class="projects">
+			<section id="projects" data-section="projects" data-section-label="Projects" aria-labelledby="projects-title">
+				<div class="projects" data-section-content>
 					<div class="projects-header">
-						<h1 class="reveal">Featured Projects</h1>
+						<h2 class="section-title" id="projects-title">Featured Projects</h2>
 					</div>
 					<div class="projects-repo-view" data-github-account="Londeka-Zikalala">
 						<div class="project-grid" data-featured-projects>
@@ -273,48 +272,38 @@
 							</article>
 						</template>
 					</div>
-					<div class="link">
-						<ul>
-							<li><a href="#contact"><img
-										src="./images-and-files/chat_bubble_FILL0_wght400_GRAD0_opsz24.png"
-										alt="chat bubble icon"></a></li>
-						</ul>
-					</div>
+					<a class="projects-contact-link button button-tertiary" href="#contact">
+						<img src="./images-and-files/chat_bubble_FILL0_wght400_GRAD0_opsz24.png" width="24" height="24" alt=""> Contact
+					</a>
 				</div>
 			</section>
-			<section id="contact" data-section="contact" data-section-label="Contact">
-				<div class="contact">
-					<h1 class="reveal">Tell me about a project you'd like me to help you with!</h1>
+			<section id="contact" data-section="contact" data-section-label="Contact" aria-labelledby="contact-title">
+				<div class="contact" data-section-content>
+					<h2 class="section-title" id="contact-title">Tell me about a project you'd like me to help you with!</h2>
 					<div class="contact-content reveal">
 						<div class="contact-avatar">
 							<img src="./images-and-files/matrix avatar.png" alt="avatar cubic">
 						</div>
 						<div class="contact-form" id="contact-form">
 							<form method="post">
-								<div class="name">
-									<label for="name">Name:</label>
-									<input type="text" id="name" name="name">
+								<div class="form-field">
+									<label for="name">Name</label>
+									<input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error">
+									<p class="field-error" id="name-error" hidden></p>
 								</div>
-								<div class="email">
-									<label for="email">Email:</label>
-									<input type="email" id="email" name="email">
+								<div class="form-field">
+									<label for="email">Email</label>
+									<input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error">
+									<p class="field-error" id="email-error" hidden></p>
 								</div>
-								<div class="message">
-									<label for="message">Message:</label>
-									<textarea id="message" name="message"></textarea>
+								<div class="form-field">
+									<label for="message">Message</label>
+									<textarea id="message" name="message" autocomplete="off" required aria-required="true" aria-describedby="message-error"></textarea>
+									<p class="field-error" id="message-error" hidden></p>
 								</div>
-								<div class="submit">
-									<button class="submit-button" type="submit" disabled>Send Me A Message!</button>
-									<div class="form-loader" id="form-loader"></div>
-									<div class="form-message" id="form-message" role="alert"></div>
-								</div>
+								<button class="submit-button button button-primary" type="submit" disabled>Send message</button>
 							</form>
-						</div>
-						<div class="resend-container" id="resend-container" hidden>
-							<div class="resend-content">
-								<div class="form-message success-message-persistent" id="success-message-persistent" role="status" tabindex="-1"></div>
-								<button type="button" class="resend-button" id="resend-button">Send Another Message</button>
-							</div>
+							<div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
 						</div>
 					</div>
 				</div>

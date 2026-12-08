@@ -40,10 +40,11 @@
 .avatar-project-actions a {
     display: inline-grid;
     place-items: center;
-    min-height: 32px;
+    min-height: 44px;
+    min-width: 44px;
     padding: 4px 8px;
     margin: 0;
-    border: 1px solid #e6bace;
+    border: 1px solid var(--control-line);
     border-radius: 9px;
     color: var(--helper-ink);
     background: var(--helper-paper);
@@ -55,11 +56,6 @@
 .avatar-widget button:disabled {
     opacity: 0.4;
     cursor: default;
-}
-
-.avatar-widget :is(a, button, [role="dialog"]):focus-visible {
-    outline: 2px solid var(--helper-pink);
-    outline-offset: 2px;
 }
 
 .avatar-widget .avatar-trigger {
@@ -85,8 +81,8 @@
 
 .avatar-widget .avatar-chevron {
     box-sizing: border-box;
-    width: 28px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     padding: 0;
 }
 
@@ -245,9 +241,8 @@
 
 .avatar-widget .avatar-close {
     flex: none;
-    width: 30px;
-    height: 30px;
-    min-height: 30px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     font-size: 1rem;
 }

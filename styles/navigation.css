@@ -39,7 +39,11 @@
 
 .links a {
     position: relative;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
     margin: 0;
     padding-block: 8px;
     color: var(--ink);
@@ -73,8 +77,8 @@
 .social-media a {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     margin: 0;
     border-radius: 50%;
     background: #fce4ef;
@@ -95,11 +99,6 @@
     background: var(--pink);
     color: #fff;
     transform: translateY(-2px);
-}
-
-.nav-bar a:focus-visible {
-    outline: 2px solid var(--pink);
-    outline-offset: 3px;
 }
 
 @media (max-width: 768px) {
@@ -128,11 +127,6 @@
     .social-media {
         gap: 4px;
         padding-inline-start: 6px;
-    }
-
-    .social-media a {
-        width: 28px;
-        height: 28px;
     }
 
     .social-media svg {

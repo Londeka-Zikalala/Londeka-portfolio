@@ -120,8 +120,8 @@ footer {
 }
 
 .footer-actions .footer-action-primary {
-    border-color: var(--pink);
-    background: var(--pink);
+    border-color: var(--pink-soft);
+    background: var(--pink-soft);
     color: #202020;
 }
 
@@ -163,7 +163,7 @@ footer {
     align-items: center;
     justify-content: space-between;
     padding-top: 26px;
-    color: rgba(245, 236, 223, 0.48);
+    color: rgba(245, 236, 223, 0.72);
     font-size: 0.72rem;
 }
 
@@ -250,7 +250,7 @@ footer {
 
     .footer-column summary::after {
         content: '+';
-        color: var(--pink);
+        color: var(--pink-soft);
         font-size: 1.1rem;
     }
 
@@ -322,4 +322,15 @@ footer {
         font-size: 0.62rem;
         text-align: center;
     }
+}
+
+.footer-column :is(summary, a) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.footer-column a {
+    padding: 4px 0;
 }
