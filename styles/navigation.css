@@ -137,6 +137,51 @@
     }
 }
 
+.nav-toggle[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .nav-items {
+        position: absolute;
+        inset: calc(100% + 4px) 0 auto;
+        max-height: calc(100dvh - 78px - env(safe-area-inset-top));
+        overflow-y: auto;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+        padding: var(--space-1);
+        border: 1px solid var(--control-line);
+        border-radius: 12px;
+        background: var(--paper);
+    }
+
+    .nav-toggle:not([hidden])[aria-expanded="false"] + .nav-items {
+        display: none;
+    }
+
+    .links {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .links a {
+        display: flex;
+        justify-content: flex-start;
+        padding-inline: var(--space-1);
+        font-size: .875rem;
+    }
+
+    .social-media {
+        padding: var(--space-1) 0 0;
+    }
+
+    .social-media::before {
+        content: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .social-media a {
         transition: none;

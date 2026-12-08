@@ -4,6 +4,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    [data-section-content] {
+        opacity: var(--section-opacity, 1);
+        translate: var(--section-translate, none);
+    }
+
     html.js .reveal.reveal-pending {
         opacity: 0;
     }

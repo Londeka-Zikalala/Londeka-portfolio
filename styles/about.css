@@ -294,6 +294,7 @@
 
 #about {
     display: grid;
+    align-content: stretch;
     height: auto;
     max-height: none;
     padding-top: 88px;
@@ -304,7 +305,7 @@
     height: auto;
     min-height: 0;
     margin: 0 auto;
-    padding: 28px 0;
+    padding: 28px 0 0;
     background: transparent;
     animation: none;
     box-sizing: border-box;
@@ -508,7 +509,11 @@
     }
 
     .about-card {
-        padding: 18px;
+        padding: clamp(20px, 4svh, 32px);
+    }
+
+    .about-card .about-text {
+        font-size: clamp(0.88rem, 3.7vw, 1.04rem);
     }
 
     .about-kicker {
@@ -526,19 +531,19 @@
     }
 
     .tech-stack-strip {
-        min-height: 24px;
+        min-height: 30px;
         gap: 5px;
     }
 
     .tech-stack-strip span {
-        padding: 3px 6px;
-        font-size: 0.56rem;
+        padding: 4px 7px;
+        font-size: 0.66rem;
     }
 }
 
 @media (max-width: 640px) {
     #about {
-        padding: 66px 14px 54px;
+        padding-inline: 14px;
     }
 
     .about {
@@ -561,7 +566,7 @@
         right: 10px;
         z-index: 2;
         display: block;
-        width: 64px;
+        width: 82px;
         pointer-events: none;
     }
 
@@ -576,9 +581,9 @@
     }
 
     .about-profile-card {
-        gap: 10px;
-        padding: 16px;
-        padding-top: 56px;
+        gap: 14px;
+        padding: 18px;
+        padding-top: 74px;
         border-radius: 6px;
     }
 
@@ -588,13 +593,8 @@
         font-size: 0.58rem;
     }
 
-    .about-card .about-text {
-        font-size: 0.72rem;
-        line-height: 1.55;
-    }
-
     .tech-stack-bars {
-        gap: 7px;
+        gap: 10px;
         margin-top: 2px;
         padding-top: 10px;
     }
@@ -610,16 +610,10 @@
     }
 
     .tech-bar-row > span {
-        font-size: 0.66rem;
+        font-size: 0.75rem;
     }
 
     .tech-stack-strip {
-        min-height: 22px;
         gap: 4px;
-    }
-
-    .tech-stack-strip span {
-        padding: 3px 5px;
-        font-size: 0.5rem;
     }
 }

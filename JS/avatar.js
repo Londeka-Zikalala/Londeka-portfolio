@@ -84,7 +84,6 @@ export async function initAvatar(navigation) {
     let blinkTimer;
     let blinkEnd;
     let waveTimer;
-    let wavedOnLoad = false;
 
     const helper = createAvatarHelper(widget, navigation, panel => {
         explaining = panel;
@@ -96,7 +95,9 @@ export async function initAvatar(navigation) {
     });
 
     function visibleRigs() {
-        return large && heroVisible ? [large, corner] : [corner];
+        const rigs = widget.hidden ? [] : [corner];
+        if (large && heroVisible) rigs.unshift(large);
+        return rigs;
     }
 
     function scheduleGaze() {
@@ -165,10 +166,7 @@ export async function initAvatar(navigation) {
         scene = id;
         corner.svg.classList.remove('is-waving');
         corner.svg.dataset.pose = id;
-        if (id === 'home' && !wavedOnLoad && !motion.matches) {
-            wavedOnLoad = true;
-            wave();
-        } else if (id === 'contact' && !motion.matches) wave();
+        if (id === 'contact' && !motion.matches) wave();
         updateExpression();
     }
 
@@ -265,7 +263,6 @@ export async function initAvatar(navigation) {
     }
     art.append(corner.svg);
     const scrollOffset = navigation.scrollContainer().scrollTop;
-    widget.hidden = false;
     document.documentElement.classList.add('avatar-dock-enabled');
     if (page && getComputedStyle(page).overflowY === 'auto') {
         page.scrollTop = scrollOffset;

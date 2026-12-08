@@ -105,7 +105,7 @@
 
 @media (max-height: 520px) and (orientation: landscape) {
     .header {
-        padding: max(76px, var(--section-top)) max(20px, env(safe-area-inset-right)) 20px max(20px, env(safe-area-inset-left));
+        padding: var(--section-top) max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
     }
 
     .intro {
@@ -114,5 +114,11 @@
 
     .header-p h1 {
         font-size: clamp(1.8rem, 5vw, 2.6rem);
+    }
+
+    .hero-value,
+    .availability-badge,
+    .intro-buttons {
+        margin-top: var(--space-1);
     }
 }

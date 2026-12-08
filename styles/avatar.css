@@ -15,6 +15,7 @@
     bottom: max(12px, env(safe-area-inset-bottom));
     z-index: 950;
     color: var(--helper-ink);
+    background: transparent;
     font: 0.82rem/1.4 system-ui, sans-serif;
 }
 
@@ -34,6 +35,7 @@
     border-radius: 25px;
     background: var(--helper-paper);
     box-shadow: 0 6px 18px rgba(41, 34, 59, 0.1);
+    user-select: none;
 }
 
 .avatar-widget button,
@@ -66,13 +68,14 @@
     overflow: hidden;
     border-color: transparent;
     border-radius: 50%;
-    background: #fce4ef;
+    background: transparent;
 }
 
 .avatar-widget-art {
     display: block;
     width: 100%;
     height: 100%;
+    pointer-events: none;
 }
 
 .avatar-widget-art .avatar-character {
@@ -99,12 +102,6 @@
 
 [data-avatar-next] span {
     transform: translateY(-2px) rotate(135deg);
-}
-
-.avatar-section-label {
-    grid-column: 1 / -1;
-    font-weight: 650;
-    font-size: 0.71rem;
 }
 
 .avatar-popover {
@@ -370,30 +367,52 @@
 }
 
 @media (max-width: 700px) {
-    /* Reserve a row so the dock and its open panel never sit over page content. */
     html.avatar-dock-enabled body {
         display: grid;
-        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr);
         height: 100dvh;
+        min-height: 0;
         margin: 0;
         overflow: hidden;
     }
 
+    /* Give open popovers their own space while the dock normally overlays the page. */
+    html.avatar-dock-enabled body:has(> .avatar-widget > .avatar-popover:not([hidden])) {
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .avatar-widget:has(> .avatar-popover:not([hidden])) {
+        position: relative;
+        inset: auto;
+        grid-column: 1;
+        grid-row: 2;
+        padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+    }
+
     .avatar-dock-enabled [data-avatar-page] {
+        grid-area: 1 / 1;
         min-height: 0;
         overflow-y: auto;
     }
 
+    .avatar-dock-enabled [data-avatar-page] :focus-visible {
+        scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
     .avatar-widget {
         --avatar-size: 64px;
-        position: relative;
-        inset: auto;
+        right: 8px;
+        bottom: max(4px, env(safe-area-inset-bottom));
         display: flex;
         flex-direction: column;
         align-items: flex-end;
         gap: 5px;
-        padding: 4px 8px max(4px, env(safe-area-inset-bottom));
-        background: var(--helper-paper);
+        pointer-events: none;
+    }
+
+    .avatar-widget button,
+    .avatar-widget .avatar-popover {
+        pointer-events: auto;
     }
 
     .avatar-dock {
@@ -431,6 +450,7 @@
         display: grid;
         grid-template-rows: minmax(0, 1fr) auto;
         height: 100dvh;
+        min-height: 0;
         overflow: hidden;
     }
 
@@ -446,8 +466,7 @@
         flex-direction: column;
         align-items: flex-end;
         gap: 8px;
-        padding: 0 clamp(16px, 2.4vw, 32px) 12px;
-        background: var(--helper-paper);
+        padding: 0 clamp(12px, 2.4vw, 32px) max(12px, env(safe-area-inset-bottom));
     }
 
     .avatar-hint-reserved .avatar-dock {

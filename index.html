@@ -28,7 +28,6 @@
 	<link rel="stylesheet" href="styles/footer.css">
 	<link rel="stylesheet" href="styles/reveal.css">
 	<link rel="stylesheet" href="styles/avatar.css">
-	<script src="./JS/reveal.js" defer></script>
 	<script src="./JS/contact-form.js" defer></script>
 	<script type="module" src="./JS/portfolio.js"></script>
 </head>
@@ -41,7 +40,8 @@
 			<span class="code-logo nav-code-logo" aria-hidden="true">
 				<span><span class="code-logo-bracket">&lt;</span>LZ<span class="code-logo-bracket">&gt;</span></span>
 			</span>
-			<div class="nav-items">
+			<button class="nav-toggle button button-secondary" type="button" aria-controls="main-nav-items" aria-expanded="false" hidden>Menu</button>
+			<div class="nav-items" id="main-nav-items">
 				<ul class="links">
 					<li><a href="#home" aria-current="location">Home</a></li>
 					<li><a href="#about">About</a></li>
@@ -157,6 +157,7 @@
 								</div>
 							</div>
 						</div>
+					</div>
 
 					<div class="about-link">
 						<a class="button button-tertiary" href="#projects">
@@ -166,9 +167,6 @@
 							<img src="./images-and-files/chat_bubble_FILL0_wght400_GRAD0_opsz24.png" width="24" height="24" alt=""> Contact
 						</a>
 					</div>
-
-					</div>
-
 				</div>
 			</section>
 
@@ -363,7 +361,6 @@
 	            <span class="avatar-widget-art" data-avatar-art></span>
 	        </button>
 	        <button class="avatar-chevron" data-avatar-next type="button" aria-label="Next section"><span aria-hidden="true"></span></button>
-	        <span class="avatar-section-label" data-avatar-section>Home 1/4</span>
 	    </div>
 
 	    <div class="avatar-popover avatar-menu" id="avatar-menu" data-avatar-menu hidden>

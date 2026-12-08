@@ -9,7 +9,6 @@ export function createAvatarHelper(widget, navigation, onExplain) {
     const avatar = find('[data-avatar-open]');
     const previous = find('[data-avatar-prev]');
     const next = find('[data-avatar-next]');
-    const label = find('[data-avatar-section]');
     const menu = find('[data-avatar-menu]');
     const readHint = find('[data-avatar-read-hint]');
     const live = find('[data-avatar-live]');
@@ -29,7 +28,7 @@ export function createAvatarHelper(widget, navigation, onExplain) {
     let request = 0;
 
     const hints = createAvatarHints(widget, navigation, {
-        canShow: () => panel.hidden && menu.hidden,
+        canShow: () => !widget.hidden && panel.hidden && menu.hidden,
         announce: message => { live.textContent = message; }
     });
 
@@ -37,7 +36,11 @@ export function createAvatarHelper(widget, navigation, onExplain) {
         if (section.id !== activeSection?.id) {
             activeSection = section;
             const { id, index } = section;
-            label.textContent = `${section.label} ${index + 1}/${navigation.sections.length}`;
+            widget.hidden = id !== 'projects' && id !== 'contact';
+            if (widget.hidden) {
+                closeMenu(false);
+                closePanel(false);
+            }
             previous.disabled = index === 0;
             next.disabled = index === navigation.sections.length - 1;
             if (readHint) readHint.hidden = id !== 'projects';
@@ -47,7 +50,7 @@ export function createAvatarHelper(widget, navigation, onExplain) {
             });
             clearTimeout(announceSection);
             announceSection = setTimeout(() => {
-                if (navigation.getActiveSection()?.id === id) sectionLive.textContent = label.textContent;
+                if (navigation.getActiveSection()?.id === id) sectionLive.textContent = section.label;
             }, 120);
             if (panel.hidden) live.textContent = '';
             hints.setSection(section);
@@ -187,7 +190,7 @@ export function createAvatarHelper(widget, navigation, onExplain) {
     });
 
     document.addEventListener('click', event => {
-        if (!(event.target instanceof Element)) return;
+        if (widget.hidden || !(event.target instanceof Element)) return;
         const card = event.target.closest(cardSelector);
         if (!card || !repoUrl(card.dataset.repo) || event.defaultPrevented || event.button !== 0 ||
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
