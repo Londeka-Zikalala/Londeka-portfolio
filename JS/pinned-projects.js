@@ -67,15 +67,21 @@ export async function initProjects() {
             image.src = './images-and-files/' + encodeURIComponent(preview.file);
             image.width = preview.width;
             image.height = preview.height;
-            image.alt = preview.alt || `TODO: Add a screenshot for ${name}`;
-            card.querySelector('.project-problem').textContent = metadata?.problem || '[TODO: Describe the problem this project solves.]';
-            card.querySelector('.project-role span').textContent = metadata?.role || '[TODO: Describe your role.]';
+            image.alt = preview.alt || '';
+            const problem = card.querySelector('.project-problem');
+            problem.textContent = metadata?.problem || project.description || '';
+            problem.hidden = !problem.textContent;
+            const role = card.querySelector('.project-role');
+            role.hidden = !metadata?.role;
+            role.querySelector('span').textContent = metadata?.role || '';
             const sourceNote = card.querySelector('.project-source');
             if (metadata?.sourceNote) {
                 sourceNote.hidden = false;
                 sourceNote.textContent = metadata.sourceNote;
             }
-            card.querySelector('.project-stack').replaceChildren(...(stack.length ? stack : ['[TODO: Add tech stack.]']).map(value => {
+            const tags = card.querySelector('.project-stack');
+            tags.hidden = !stack.length;
+            tags.replaceChildren(...stack.map(value => {
                 const tag = document.createElement('li');
                 tag.textContent = value;
                 return tag;

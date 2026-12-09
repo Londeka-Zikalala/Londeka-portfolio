@@ -35,8 +35,6 @@
             const link = address.cloneNode(true);
             link.removeAttribute('data-contact-email');
             status.append(' You can also email ', link, '.');
-        } else {
-            status.append(' Direct email: [TODO: Add your email address.]');
         }
     }
 
